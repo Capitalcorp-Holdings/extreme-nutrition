@@ -31,8 +31,8 @@
     $("modal").addEventListener("click", function (e) { if (e.target.id === "modal" || e.target.hasAttribute("data-cerrar")) cerrarModal(); });
 
     /* ---------- tema ---------- */
-    function ponerTema(t) { document.documentElement.setAttribute("data-theme", t); $("tema").textContent = t === "light" ? "☾" : "☀"; var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = t === "light" ? "#F4F5F7" : "#09090A"; }
-    ponerTema(document.documentElement.getAttribute("data-theme") || "dark");
+    function ponerTema(t) { document.documentElement.setAttribute("data-theme", t); $("tema").textContent = t === "light" ? "☾" : "☀"; var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = "#0E0F11"; }
+    ponerTema(document.documentElement.getAttribute("data-theme") || "light");
     $("tema").onclick = function () { var n = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light"; try { localStorage.setItem("cm_tema_v2", n === "light" ? "blanco" : "oscuro"); } catch (e) {} ponerTema(n); };
 
     /* ---------- helpers de datos ---------- */

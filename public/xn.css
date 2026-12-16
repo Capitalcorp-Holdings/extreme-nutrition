@@ -1,13 +1,13 @@
-/* Extreme Nutrition · tema oscuro (negro) por defecto y blanco a elección (misma clave que el centro de mando). Esquinas rectas. */
-:root, [data-theme="dark"] {
-    --fondo: #09090A; --panel: #121316; --panel2: #18191C; --borde: #2B2E33; --texto: #FFFFFF; --suave: #A7ABB2; --tenue: #6E737B;
-    --rojo: #F97316; --rojo-suave: #2A1608; --verde: #2FBF71; --verde-suave: #0F2A1C; --amarillo: #F2B705; --amarillo-suave: #2A2208; --azul: #4DA3FF;
-    --entrada: #0E0F11;
+/* Extreme Nutrition · colores de la marca: blanco por defecto, naranja de acento y negro en los detalles (cabecera, letras, puntos). Oscuro disponible con el botón ☀. Esquinas rectas. */
+:root, [data-theme="light"] {
+    --fondo: #F5F5F3; --panel: #FFFFFF; --panel2: #F3F3F1; --borde: #E2E2DE; --texto: #0E0F11; --suave: #4A4D54; --tenue: #7D8089;
+    --rojo: #F26B1D; --rojo-suave: #FFF0E6; --verde: #138A4B; --verde-suave: #E3F5EB; --amarillo: #9A6B00; --amarillo-suave: #FFF4D6; --azul: #1767C2;
+    --entrada: #FFFFFF; --negro: #0E0F11;
 }
-[data-theme="light"] {
-    --fondo: #F4F5F7; --panel: #FFFFFF; --panel2: #F0F1F3; --borde: #D9DCE1; --texto: #1A1D21; --suave: #50555C; --tenue: #7A8088;
-    --rojo: #EA580C; --rojo-suave: #FFEDD5; --verde: #138A4B; --verde-suave: #E3F5EB; --amarillo: #9A6B00; --amarillo-suave: #FFF4D6; --azul: #1767C2;
-    --entrada: #FFFFFF;
+[data-theme="dark"] {
+    --fondo: #09090A; --panel: #121316; --panel2: #18191C; --borde: #2B2E33; --texto: #FFFFFF; --suave: #A7ABB2; --tenue: #6E737B;
+    --rojo: #F26B1D; --rojo-suave: #2A1608; --verde: #2FBF71; --verde-suave: #0F2A1C; --amarillo: #F2B705; --amarillo-suave: #2A2208; --azul: #4DA3FF;
+    --entrada: #0E0F11; --negro: #0E0F11;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; background: var(--fondo); color: var(--texto); font: 15px/1.45 "Segoe UI", Roboto, Arial, sans-serif; }
@@ -16,9 +16,13 @@ h1, h2, h3 { margin: 0 0 10px; line-height: 1.2; }
 h1 { font-size: 22px; } h2 { font-size: 18px; } h3 { font-size: 15px; text-transform: uppercase; letter-spacing: .06em; color: var(--suave); }
 [hidden] { display: none !important; }
 
-.xn-cab { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--borde); background: var(--panel); position: sticky; top: 0; z-index: 20; }
+.xn-cab { --panel: #0E0F11; --borde: #2B2E33; --texto: #FFFFFF; --suave: #C9CDD3; display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-bottom: 3px solid var(--rojo); background: var(--panel); position: sticky; top: 0; z-index: 20; }
 .xn-marca { display: flex; flex-direction: column; line-height: 1; }
 .xn-logo-img { display: block; height: 44px; width: auto; background: #fff; padding: 4px 8px; border-radius: 0; }
+.xn-logo-grande { display: block; width: 100%; max-width: 280px; height: auto; margin: 0 auto 4px; }
+.xn-solo-print { display: none; }
+[data-theme="light"] .xn-ingreso { background-image: radial-gradient(rgba(14, 15, 17, .16) 1.2px, transparent 1.6px); background-size: 16px 16px; }
+.xn-caja--logo { text-align: center; }
 .xn-logo { font-weight: 900; letter-spacing: .12em; font-size: 18px; }
 .xn-logo2 { font-weight: 700; letter-spacing: .32em; font-size: 9px; color: var(--rojo); }
 .xn-atras { text-decoration: none; white-space: nowrap; }
@@ -118,4 +122,4 @@ table.xn-tabla { width: 100%; border-collapse: collapse; font-size: 14px; }
 .xn-grid2 { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
 @media (max-width: 760px) { .xn-grid2 { grid-template-columns: 1fr; } }
 @media (max-width: 600px) { .xn-app { padding: 10px 10px 80px; } .xn-ocultar-cel { display: none; } }
-@media print { .xn-cab, .xn-nav, .xn-btn { display: none !important; } }
+@media print { .xn-cab, .xn-nav, .xn-btn { display: none !important; } .xn-solo-print { display: block; height: 70px; width: auto; margin-bottom: 12px; } }
